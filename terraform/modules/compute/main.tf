@@ -43,7 +43,7 @@ resource "oci_core_instance" "test_web_server" {
 
   metadata = {
     ssh_authorized_keys = var.ssh_public_key
-    user_data           = base64encode(<<-EOF
+    user_data = base64encode(<<-EOF
       #!/bin/bash
       # Instalação do Nginx
       yum install -y nginx

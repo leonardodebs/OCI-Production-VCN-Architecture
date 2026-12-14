@@ -78,7 +78,7 @@ resource "oci_core_route_table" "private" {
   compartment_id = var.compartment_id
   vcn_id         = oci_core_vcn.this.id
   display_name   = "tabela-rota-privada"
-  
+
   # Regras de NAT e Service Gateway removidas por limitações de cota
 }
 
@@ -90,32 +90,32 @@ resource "oci_core_route_table" "database" {
 
 # Sub-redes
 resource "oci_core_subnet" "public" {
-  cidr_block        = var.public_subnet_cidr
-  compartment_id    = var.compartment_id
-  vcn_id            = oci_core_vcn.this.id
-  display_name      = "subrede-publica"
-  dns_label         = "publica"
-  route_table_id    = oci_core_route_table.public.id
+  cidr_block                = var.public_subnet_cidr
+  compartment_id            = var.compartment_id
+  vcn_id                    = oci_core_vcn.this.id
+  display_name              = "subrede-publica"
+  dns_label                 = "publica"
+  route_table_id            = oci_core_route_table.public.id
   prohibit_internet_ingress = false
 }
 
 resource "oci_core_subnet" "private" {
-  cidr_block        = var.private_subnet_cidr
-  compartment_id    = var.compartment_id
-  vcn_id            = oci_core_vcn.this.id
-  display_name      = "subrede-privada"
-  dns_label         = "privada"
-  route_table_id    = oci_core_route_table.private.id
+  cidr_block                = var.private_subnet_cidr
+  compartment_id            = var.compartment_id
+  vcn_id                    = oci_core_vcn.this.id
+  display_name              = "subrede-privada"
+  dns_label                 = "privada"
+  route_table_id            = oci_core_route_table.private.id
   prohibit_internet_ingress = true
 }
 
 resource "oci_core_subnet" "database" {
-  cidr_block        = var.database_subnet_cidr
-  compartment_id    = var.compartment_id
-  vcn_id            = oci_core_vcn.this.id
-  display_name      = "subrede-banco-dados"
-  dns_label         = "db"
-  route_table_id    = oci_core_route_table.database.id
+  cidr_block                = var.database_subnet_cidr
+  compartment_id            = var.compartment_id
+  vcn_id                    = oci_core_vcn.this.id
+  display_name              = "subrede-banco-dados"
+  dns_label                 = "db"
+  route_table_id            = oci_core_route_table.database.id
   prohibit_internet_ingress = true
 }
 

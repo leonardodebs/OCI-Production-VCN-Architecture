@@ -1,7 +1,7 @@
 module "compartments" {
-  source                 = "../../modules/compartments"
-  parent_compartment_id  = var.compartment_id
-  name_prefix            = "DEV-OCI-Arch"
+  source                = "../../modules/compartments"
+  parent_compartment_id = var.compartment_id
+  name_prefix           = "DEV-OCI-Arch"
 }
 
 module "vcn" {
